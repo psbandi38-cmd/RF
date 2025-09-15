@@ -1,0 +1,38 @@
+_schema-version: "3.1"
+ID: gr-flow-builder
+description: SAP MIGO RF Screen Flow Builder - Goods Receipt Configuration Tool
+version: 1.0.0
+
+modules:
+  - name: gr-flow-builder-ui
+    type: html5
+    path: .
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+    parameters:
+      app-name: gr-flow-builder
+      disk-quota: 256M
+      memory: 256M
+
+resources:
+  - name: gr-flow-builder-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  - name: gr-flow-builder-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
+
+  - name: gr-flow-builder-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
